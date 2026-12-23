@@ -1,0 +1,1 @@
+"""Estrategias sin ejecución."""

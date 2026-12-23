@@ -1,0 +1,343 @@
+app_name: Local Trading Assistant
+environment: development
+host: 127.0.0.1
+port: 8501
+mode: paper
+live_trading: false
+exchange_id: kraken
+symbols:
+  - BTC/USDT
+  - ETH/USDT
+timeframes:
+  - 15m
+  - 1h
+default_symbol: BTC/USDT
+default_timeframe: 15m
+candle_limit: 300
+timezone: America/Guatemala
+database:
+  url: sqlite:///data/local_trading_assistant.db
+  echo: false
+backtest:
+  initial_capital: 1000
+  commission_rate: 0.001
+  slippage_rate: 0.0005
+  capital_fraction: 0.25
+  development_fraction: 0.60
+  validation_fraction: 0.20
+  out_of_sample_fraction: 0.20
+risk:
+  risk_per_trade: 0.005
+  maximum_daily_loss: 0.02
+  maximum_capital_fraction: 0.25
+  maximum_open_positions: 1
+  cooldown_minutes: 30
+  maximum_consecutive_losses: 3
+  stop_method: atr
+  stop_atr_multiple: 1.5
+  fixed_stop_percentage: 0.02
+  reward_risk_ratio: 1.5
+  trailing_activation_r: 1.0
+  maximum_spread_rate: 0.005
+paper:
+  initial_capital: 1000
+  commission_rate: 0.001
+  slippage_rate: 0.0005
+  rejection_probability: 0
+  quote_currency: USDT
+  default_minimum_amount: 0.00001
+  default_minimum_cost: 5
+  default_amount_precision: 8
+  default_price_precision: 2
+sandbox:
+  enabled: false
+  exchange_id: binance
+  symbol: BTC/USDT
+  maximum_test_order_quote: 25
+  safe_query_retries: 3
+  allow_withdrawals: false
+assisted:
+  enabled: false
+  environment: sandbox
+  proposal_expiry_minutes: 5
+  maximum_price_deviation_rate: 0.005
+automatic:
+  enabled: false
+  environment: sandbox
+  tests_approved: false
+  maximum_allowed_drawdown: 0.10
+  cycle_cooldown_seconds: 60
+  unlock_timeout_minutes: 15
+mt5:
+  enabled: true
+  read_only: true
+  require_demo: true
+  demo_execution_enabled: true
+  allow_real_trading: false
+  terminal_path: C:/Program Files/Axi MetaTrader 5 Terminal/terminal64.exe
+  symbol: ETHUSD
+  demo_operating_capital: 50000
+  poll_seconds: 60
+  proposal_expiry_minutes: 30
+  maximum_notional_fraction: 0.25
+  maximum_margin_fraction: 0.25
+  deviation_points: 20
+  magic_number: 26072301
+  maximum_server_clock_offset_hours: 14
+  clock_sync_tolerance_seconds: 120
+  maximum_symbol_tick_age_seconds: 180
+  future_bar_tolerance_seconds: 60
+notifications:
+  enabled: true
+  minimum_buy_score: 75
+  cooldown_minutes: 15
+  telegram_enabled: true
+  telegram_api_base: https://api.telegram.org
+  telegram_timeout_seconds: 10
+  telegram_max_attempts: 5
+  telegram_heartbeat_minutes: 60
+  review_url: http://127.0.0.1:8501/?section=Modo%20F%C3%A1cil
+professional:
+  enabled: true
+  watchlist:
+    forex:
+      - AUDCAD
+      - AUDCHF
+      - AUDJPY
+      - AUDNZD
+      - AUDSGD
+      - AUDUSD
+      - CADCHF
+      - CADJPY
+      - CADSGD
+      - EURGBP
+      - EURJPY
+      - EURUSD
+      - GBPJPY
+      - GBPUSD
+      - NZDCAD
+      - NZDCHF
+      - NZDJPY
+      - NZDUSD
+      - USDCAD
+      - USDCHF
+      - USDJPY
+    metales:
+      - XAUUSD
+      - XAGUSD
+    mercados_cash:
+      - AUS200
+      - EU50
+      - HK50
+      - SGFREE
+      - UKOIL
+      - US2000
+      - USOIL
+      - US500
+      - US30
+    cripto_cfd:
+      - AAVE-USD
+      - ADAUSD
+      - AVAX-USD
+      - BAT-USD
+      - BCH-JPY
+      - BCHUSD
+      - BNB-USD
+      - BTC-JPY
+      - BTCUSD
+      - COMP-USD
+      - CRV-USD
+      - DOGUSD
+      - DOTUSD
+      - ETH-JPY
+      - ETHUSD
+      - KSM-USD
+      - LNKUSD
+      - LRC-USD
+      - LTC-JPY
+      - LTCUSD
+      - MANA-USD
+      - SAND-USD
+      - SOL-USD
+      - SUSHI-USD
+      - UNI-USD
+      - XLMUSD
+      - XRP-JPY
+      - XRPUSD
+      - XTZ-USD
+  adx_period: 14
+  adx_trend_threshold: 25
+  bollinger_period: 20
+  bollinger_std: 2
+  stochastic_period: 14
+  structure_window: 20
+  volatility_window: 20
+  high_volatility_multiple: 1.5
+  minimum_quality_score: 70
+  signal_threshold: 70
+  minimum_directional_edge: 15
+  candlestick_patterns:
+    enabled: true
+    trend_lookback: 5
+    minimum_trend_change_rate: 0.001
+    atr_period: 14
+    volume_period: 20
+    small_body_ratio: 0.35
+    long_body_ratio: 0.60
+    marubozu_body_ratio: 0.80
+    minimum_wick_body_ratio: 2.0
+    maximum_opposite_wick_body_ratio: 0.75
+    harami_body_fraction: 0.60
+    tweezer_atr_tolerance: 0.10
+    minimum_strength: 65
+  pattern_performance:
+    enabled: true
+    horizon_bars: 5
+    minimum_samples: 3
+    minimum_win_rate: 0.50
+    minimum_expectancy: 0.0
+    estimated_round_trip_cost_rate: 0.0004
+  multi_timeframe:
+    enabled: true
+    require_for_automatic_buy: true
+    staged_confirmation_enabled: true
+    staged_confirmation_valid_bars: 3
+    staged_comparison_window_bars: 4
+    zone_lookback: 20
+    zone_atr_period: 14
+    zone_proximity_atr: 1.0
+    structure_window: 5
+    confirmation_breakout_bars: 3
+    entry_breakout_bars: 3
+  weights:
+    trend: 25
+    momentum: 20
+    trend_strength: 15
+    higher_timeframe: 15
+    market_structure: 10
+    stochastic: 5
+    participation: 5
+    candle_confirmation: 5
+mt5_automatic:
+  enabled: true
+  environment: demo
+  allow_real_trading: false
+  require_manual_unlock: true
+  scan_interval_seconds: 60
+  unlock_timeout_minutes: 10080
+  maximum_entries_per_day: 3
+  maximum_consecutive_preorder_errors: 3
+  minimum_signal_score: 70
+  minimum_quality_score: 70
+mt5_shadow:
+  enabled: true
+  minimum_bullish_score: 55
+  minimum_quality_score: 70
+  horizon_bars: 4
+  estimated_round_trip_cost_rate: 0.0004
+  maximum_candidates_per_cycle: 5
+  minimum_resolved_samples: 30
+mt5_bearish_shadow:
+  enabled: true
+  minimum_bearish_score: 55
+  minimum_quality_score: 70
+  horizon_bars: 4
+  estimated_round_trip_cost_rate: 0.0004
+  maximum_candidates_per_cycle: 5
+  minimum_resolved_samples: 30
+mt5_execution_universe:
+  enabled: true
+  use_evidence_for_ranking: true
+  minimum_resolved_samples: 30
+  minimum_profit_factor: 1.0
+  minimum_average_net_return: 0.0
+  block_negative_evidence: false
+mt5_market_universe:
+  enabled: true
+  maximum_scanned_symbols: 12
+  allowed_path_fragments:
+    - ROW_STANDARD_FX
+    - ROW_STANDARD_METALS
+    - ROW_CASH
+    - ROW_CRYPTO
+  forbidden_path_fragments:
+    - ROW_FUTURES
+  category_limits:
+    forex: 5
+    mercados_cash: 3
+    cripto_cfd: 4
+    metales: 0
+mt5_opportunity_funnel:
+  enabled: true
+  crypto_always_open: true
+  weekly_close_weekday_utc: 4
+  weekly_close_hour_utc: 21
+  weekly_open_weekday_utc: 6
+  weekly_open_hour_utc: 21
+  low_coverage_warning_ratio: 0.50
+  daily_report_hour_local: 18
+mt5_opportunity_evidence:
+  enabled: true
+  lookback_days: 90
+  minimum_total_samples: 50
+  minimum_group_samples: 20
+  maximum_rows_per_group: 12
+  confidence_level: 0.95
+  asia_end_hour_utc: 7
+  london_end_hour_utc: 12
+  overlap_end_hour_utc: 16
+  new_york_end_hour_utc: 21
+mt5_opportunity_validation:
+  enabled: true
+  observational_only: true
+  automatic_apply_filters: false
+  refresh_minutes: 15
+  lookback_days: 180
+  development_fraction: 0.60
+  validation_fraction: 0.20
+  out_of_sample_fraction: 0.20
+  minimum_combination_samples: 30
+  minimum_segment_samples: 5
+  minimum_profit_factor: 1.10
+  cost_stress_multipliers: [1.0, 1.5, 2.0]
+  walk_forward_folds: 3
+  minimum_walk_forward_pass_rate: 0.67
+  maximum_combinations: 100
+mt5_position_management:
+  enabled: true
+  break_even_activation_r: 1.0
+  trailing_atr_multiple: 1.5
+  minimum_stop_improvement_points: 2
+  opposite_signal_score: 70
+  opposite_signal_quality: 70
+  allow_short_entries: false
+strategy:
+  minimum_buy_score: 75
+  minimum_sell_score: 75
+  rsi_favorable_min: 45
+  rsi_favorable_max: 65
+  rsi_extreme_high: 75
+  abnormal_candle_atr_multiple: 3
+  minimum_volume_ratio: 0.5
+  maximum_data_age_seconds:
+    5m: 900
+    15m: 1800
+    1h: 7200
+    4h: 28800
+    1d: 172800
+  indicators:
+    ema_fast: 20
+    ema_slow: 50
+    rsi_period: 14
+    macd_fast: 12
+    macd_slow: 26
+    macd_signal: 9
+    atr_period: 14
+    volume_period: 20
+  weights:
+    ema_trend: 25
+    macd: 20
+    rsi: 15
+    price_above_ema: 15
+    volume: 15
+    higher_timeframe: 10
